@@ -23,12 +23,14 @@ jobs:
 
       - name: Show toolchain
         run: |
-          xcodebuild -version
-          sw_vers
+          {
+            xcodebuild -version
+            sw_vers
+          } | tee "$RUNNER_TEMP/toolchain.txt"
 
       - name: Build TerminusChain
         run: |
-          set -euo pipefail
+          set -o pipefail
           xcodebuild \
             -project TerminusChain.xcodeproj \
             -scheme TerminusChain \
@@ -37,9 +39,10 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/TerminusChain" \
             CODE_SIGNING_ALLOWED=NO \
-            clean build
+            clean build 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Package unsigned IPA
+        if: success()
         run: |
           set -euo pipefail
           mkdir -p artifacts
@@ -50,8 +53,39 @@ jobs:
             "$RUNNER_TEMP/TerminusChainIPA/Payload" artifacts/TerminusChain-unsigned.ipa
 
       - name: Upload unsigned IPA
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: TerminusChain-unsigned
           path: artifacts/TerminusChain-unsigned.ipa
           if-no-files-found: error
+
+      - name: Collect diagnostics
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p diagnostics
+          cp "$RUNNER_TEMP/toolchain.txt" diagnostics/ 2>/dev/null || true
+          cp "$RUNNER_TEMP/build.log" diagnostics/ 2>/dev/null || true
+          {
+            echo "## Diagnostics"
+            echo '```'
+            cat "$RUNNER_TEMP/toolchain.txt" 2>/dev/null || true
+            tail -n 250 "$RUNNER_TEMP/build.log" 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          {
+            cat "$RUNNER_TEMP/toolchain.txt" 2>/dev/null || true
+            tail -n 300 "$RUNNER_TEMP/build.log" 2>/dev/null || true
+          } | grep -aE "error|Error|ERROR|Scheme|scheme|SDK|sdk|deployment|not found|failed|FAILED|Xcode|iPhoneOS|clang|Swift|Undefined|ld:|note:" | tail -n 60 | while IFS= read -r line; do
+            clean="${line//$'\r'/}"
+            echo "::error title=build-diag::${clean}"
+          done
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-diagnostics
+          path: diagnostics/
+          if-no-files-found: warn
