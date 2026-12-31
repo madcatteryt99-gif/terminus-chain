@@ -6,7 +6,8 @@ halts at the SPTM stage: this build ships no SPTM primitive, so the chain
 stops there with a real capability error instead of pretending to continue.
 
 The kernel primitives, offset tables, and ANE HWX templates come from
-Terminus (GPL-3.0). See [NOTICE.md](NOTICE.md) for attribution.
+Terminus (GPL-3.0); the app UI is derived from Dopamine by Lars Fröder
+(MIT). See [NOTICE.md](NOTICE.md) for attribution.
 
 ## The chain
 
@@ -86,7 +87,10 @@ cached in the app's Caches directory afterwards).
 ## License
 
 GPL-3.0 — see [LICENSE.txt](LICENSE.txt). Terminus is © the Revealer-team
-contributors; libgrabkernel2 is © Alfie CG (MIT). This repository is a
-derivative work and is distributed under the same GPL-3.0 terms.
+contributors; libgrabkernel2 is © Alfie CG (MIT); the UI derives from
+Dopamine © Lars Fröder (opa334) (MIT, notice kept at
+`third_party/Dopamine/LICENSE.md`). This repository is a derivative work
+and is distributed under the same GPL-3.0 terms, with the MIT notices
+retained as required.
 
 [Terminus]: https://github.com/Revealer-team/Terminus

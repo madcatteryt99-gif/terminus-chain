@@ -31,6 +31,22 @@ vendored from
 runtime. The vendored copy's license is at
 `third_party/libgrabkernel2/LICENSE`.
 
+## Dopamine (UI design + theme asset)
+
+The app's user interface is derived from **Dopamine** by Lars Fröder
+(opa334), MIT License, Copyright (c) 2023-2024 Lars Fröder (opa334):
+
+- Upstream: https://github.com/opa334/Dopamine
+- License text kept at `third_party/Dopamine/LICENSE.md`
+
+Adapted elements: the main-screen layout (header with title and subtitle
+lines, rounded action-menu card, the expandable run button that opens a
+streaming log), the default theme values (action-menu colour `0x723F3F3F`,
+window tint `0x994C4C4C`, blur radius 18), and the `Background_Green`
+theme image, vendored at `app/Assets.xcassets/Background_Green.imageset`.
+Name, version-support text, contributors and credits were changed for
+Terminus Chain; the Dopamine name and logo are not used in this app.
+
 ## Application code
 
 `app/chain_run.{h,m}`, `app/chain_app.swift`, `app/bridging_header.h`,
