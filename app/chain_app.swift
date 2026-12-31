@@ -813,10 +813,10 @@ private final class InfoCell: UITableViewCell {
 }
 
 private class InfoTableController: UITableViewController {
-    let sections: [[String]]
+    let sections: [String]
     let rows: [[InfoRow]]
 
-    init(sections: [[String]], rows: [[InfoRow]]) {
+    init(sections: [String], rows: [[InfoRow]]) {
         self.sections = sections
         self.rows = rows
         super.init(style: .grouped)
