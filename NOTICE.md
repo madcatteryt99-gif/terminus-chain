@@ -14,8 +14,13 @@ from **Terminus** by the Revealer-team contributors:
 
 Terminus Chain reuses that code under the same GPL-3.0 terms. Changes in this
 repository are limited to the application layer (`app/`): the chain runner,
-the SwiftUI UI, and the Xcode project/scheme/CI wiring. The kernel exploit
-sources are unmodified.
+the SwiftUI UI, and the Xcode project/scheme/CI wiring. One kernel-exploit
+file is modified: `sources/krw/krw_bulk.m` relaxes a compile-time assertion
+that pinned the SDK's `vm_statistics64` field count to the iOS 27 SDK value
+(104), so the project can build against older SDKs (e.g. the iPhoneOS 26.5
+SDK used by GitHub Actions runners) while still targeting iOS 27 kernels.
+The change is build-time only; runtime exploit logic is untouched. All other
+exploit sources are unmodified.
 
 ## libgrabkernel2
 

@@ -13,7 +13,17 @@ static const uint64_t kCacheDataOffset = 0x18ULL;
 static const uint64_t kFrozenCacheEnd = 0x100ULL;
 enum { kBulkFlavor = 3, kBulkCount = 4, kBulkAckFlavor = 5, kBulkAckCount = 12 };
 
-_Static_assert(HOST_VM_INFO64_COUNT == 0x68, "24B156 HOST_VM_INFO64 count changed");
+// Upstream Terminus pins HOST_VM_INFO64_COUNT to 0x68 (104 ints), the size
+// of the target kernels' vm_statistics64 on iOS 27.0-27.2.1 (builds
+// 24A437-24B91034); that value only holds when compiled against an iOS 27
+// SDK.  This project builds on CI with the Xcode 26.6 / iPhoneOS 26.5 SDK,
+// whose vm_statistics64 defines fewer fields, while the device kernel still
+// reports 104.  HOST_VM_INFO64_COUNT is used here only to size stack
+// buffers, and every copyout below reads at most kBulkAckCount words, so an
+// older SDK cannot undersize a buffer.  The kernel-side geometry is verified
+// at runtime by the prime calls in beginBulkReadSession.  Require only that
+// the SDK-derived buffer can hold the acknowledgement window.
+_Static_assert(HOST_VM_INFO64_COUNT >= kBulkAckCount, "SDK vm_statistics64 buffer smaller than bulk acknowledgement window");
 _Static_assert(kBulkCount * sizeof(uint32_t) == 16 && kBulkAckCount * sizeof(uint32_t) <= kBulkPageSize, "bulk copyout geometry changed");
 
 static uint64_t elapsed_milliseconds(uint64_t startTicks) {
