@@ -102,6 +102,11 @@ void ChainRun(void (^onEvent)(ChainEventKind, ChainStage, NSString*), void (^com
         KRWInfo info = {0};
         KRWKernelLayout layout;
         memset(&layout, 0, sizeof(layout));
+        // Declared up front on purpose: under ARC a goto may not bypass the
+        // initialization of a __strong variable, so every strong local used
+        // below a goto has to be initialized before the first goto.
+        NSString* rcError = nil;
+        NSError* rcCallError = nil;
 
         // -- Stage 1: ENV / offsets lookup -----------------------------------
         emit(ChainEventStageStarted, ChainStageEnv, @"reading hw.machine / kern.osversion");
@@ -235,7 +240,6 @@ void ChainRun(void (^onEvent)(ChainEventKind, ChainStage, NSString*), void (^com
         // before the next run; if worker I/O ends up quarantined after a failed
         // attempt, that is reported explicitly instead of being hidden.
         emit(ChainEventStageStarted, ChainStageOverlay, @"resolving SpringBoard target");
-        NSString* rcError = nil;
         if (!RCDemoResolveTarget(&rcError)) {
             emit(ChainEventStageFailed, ChainStageOverlay,
                  [NSString stringWithFormat:@"target resolution failed: %@", rcError ?: @"unknown error"]);
@@ -243,7 +247,6 @@ void ChainRun(void (^onEvent)(ChainEventKind, ChainStage, NSString*), void (^com
             goto cleanup;
         }
         emit(ChainEventLog, ChainStageOverlay, @"SpringBoard resolved; forging dispatch for overlay install");
-        NSError* rcCallError = nil;
         BOOL rcOK = krw_duo_remote_call(^(NSString* line) {
             emit(ChainEventLog, ChainStageOverlay, line);
         }, &rcCallError);
