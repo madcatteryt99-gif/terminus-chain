@@ -872,7 +872,7 @@ private class InfoTableController: UITableViewController {
     }
 }
 
-final class SettingsViewController: InfoTableController {
+private final class SettingsViewController: InfoTableController {
     init(lastRunStatus: String) {
         super.init(
             sections: ["About", "Last run", "Supported builds", "Devices", "Notes"],
@@ -896,7 +896,7 @@ final class SettingsViewController: InfoTableController {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 }
 
-final class CreditsViewController: InfoTableController {
+private final class CreditsViewController: InfoTableController {
     init() {
         super.init(
             sections: ["TerminusChain", "Components", "UI", "License"],
