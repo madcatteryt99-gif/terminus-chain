@@ -31,6 +31,10 @@
 		A1000000000000000000003B /* zero_s9_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000060 /* zero_s9_template.hwx */; };
 		A10000000000000000000070 /* chain_run.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000070 /* chain_run.m */; };
 		A10000000000000000000071 /* chain_app.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000072 /* chain_app.swift */; };
+		A10000000000000000000072 /* demo_target.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000074 /* demo_target.m */; };
+		A10000000000000000000073 /* duo_milestone.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000076 /* duo_milestone.m */; };
+		A10000000000000000000074 /* duo_worker_io.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000078 /* duo_worker_io.m */; };
+		A10000000000000000000075 /* AppIcon76x76@2x~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000079 /* AppIcon76x76@2x~ipad.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -72,6 +76,13 @@
 		A20000000000000000000070 /* chain_run.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = chain_run.m; sourceTree = "<group>"; };
 		A20000000000000000000071 /* chain_run.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = chain_run.h; sourceTree = "<group>"; };
 		A20000000000000000000072 /* chain_app.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = chain_app.swift; sourceTree = "<group>"; };
+		A20000000000000000000073 /* demo_target.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = demo_target.h; sourceTree = "<group>"; };
+		A20000000000000000000074 /* demo_target.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = demo_target.m; sourceTree = "<group>"; };
+		A20000000000000000000075 /* duo_milestone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = duo_milestone.h; sourceTree = "<group>"; };
+		A20000000000000000000076 /* duo_milestone.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = duo_milestone.m; sourceTree = "<group>"; };
+		A20000000000000000000077 /* duo_worker_io.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = duo_worker_io.h; sourceTree = "<group>"; };
+		A20000000000000000000078 /* duo_worker_io.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = duo_worker_io.m; sourceTree = "<group>"; };
+		A20000000000000000000079 /* AppIcon76x76@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon76x76@2x~ipad.png"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,11 +117,26 @@
 				A20000000000000000000071 /* chain_run.h */,
 				A20000000000000000000070 /* chain_run.m */,
 				A20000000000000000000072 /* chain_app.swift */,
+				A20000000000000000000073 /* demo_target.h */,
+				A20000000000000000000074 /* demo_target.m */,
+				A40000000000000000000070 /* remotecall */,
+				A20000000000000000000079 /* AppIcon76x76@2x~ipad.png */,
 				A20000000000000000000008 /* info.plist */,
 				A20000000000000000000037 /* bridging_header.h */,
 				A2000000000000000000003A /* Assets.xcassets */,
 			);
 			path = app;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000070 /* remotecall */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000075 /* duo_milestone.h */,
+				A20000000000000000000076 /* duo_milestone.m */,
+				A20000000000000000000077 /* duo_worker_io.h */,
+				A20000000000000000000078 /* duo_worker_io.m */,
+			);
+			path = remotecall;
 			sourceTree = "<group>";
 		};
 		A40000000000000000000005 /* krw */ = {
@@ -252,6 +278,7 @@
 				A1000000000000000000003A /* zero_s6_template.hwx in Resources */,
 				A1000000000000000000003B /* zero_s9_template.hwx in Resources */,
 				A10000000000000000000025 /* Assets.xcassets in Resources */,
+				A10000000000000000000075 /* AppIcon76x76@2x~ipad.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -264,6 +291,9 @@
 			files = (
 				A10000000000000000000070 /* chain_run.m in Sources */,
 				A10000000000000000000071 /* chain_app.swift in Sources */,
+				A10000000000000000000072 /* demo_target.m in Sources */,
+				A10000000000000000000073 /* duo_milestone.m in Sources */,
+				A10000000000000000000074 /* duo_worker_io.m in Sources */,
 				A10000000000000000000002 /* krw.m in Sources */,
 				A10000000000000000000034 /* krw_ane_write.m in Sources */,
 				A10000000000000000000032 /* krw_bulk.m in Sources */,
