@@ -140,7 +140,7 @@ struct ContentView: View {
                     break
                 }
             }
-        }, completion: { cleanHalt in
+        }, { cleanHalt in
             DispatchQueue.main.async {
                 running = false
                 UIApplication.shared.isIdleTimerDisabled = false
