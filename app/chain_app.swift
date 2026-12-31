@@ -812,7 +812,7 @@ private final class InfoCell: UITableViewCell {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 }
 
-private final class InfoTableController: UITableViewController {
+private class InfoTableController: UITableViewController {
     let sections: [[String]]
     let rows: [[InfoRow]]
 
