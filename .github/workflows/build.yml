@@ -1,0 +1,57 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-unsigned-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          sw_vers
+
+      - name: Build TerminusChain
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project TerminusChain.xcodeproj \
+            -scheme TerminusChain \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/TerminusChain" \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          mkdir -p "$RUNNER_TEMP/TerminusChainIPA/Payload"
+          cp -R "$RUNNER_TEMP/TerminusChain/Build/Products/Release-iphoneos/TerminusChain.app" \
+            "$RUNNER_TEMP/TerminusChainIPA/Payload/"
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$RUNNER_TEMP/TerminusChainIPA/Payload" artifacts/TerminusChain-unsigned.ipa
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: TerminusChain-unsigned
+          path: artifacts/TerminusChain-unsigned.ipa
+          if-no-files-found: error
